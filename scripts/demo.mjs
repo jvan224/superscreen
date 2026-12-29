@@ -5,12 +5,13 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { laneEvents, todayInTz } from '../lib/calendar.js';
 import { loadWeather } from '../lib/weather.js';
 import * as cfg from '../lib/config.js';
 
 const PORT = Number(process.env.PORT) || 4180;
-const PUBLIC = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'public');
+const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
 
 // ── made-up data ────────────────────────────────────────────
 const at = (dayOffset, h, m = 0) => { const d = new Date(); d.setDate(d.getDate() + dayOffset); d.setHours(h, m, 0, 0); return d; };
